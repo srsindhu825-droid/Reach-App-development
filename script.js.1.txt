@@ -1,0 +1,37 @@
+function addAssignment() {
+
+    let title = document.getElementById("title").value;
+    let deadline = document.getElementById("deadline").value;
+
+    if(title === "" || deadline === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("assignmentTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = title;
+    row.insertCell(1).innerHTML = deadline;
+    row.insertCell(2).innerHTML =
+        "<span class='pending'>Pending</span>";
+
+    row.insertCell(3).innerHTML =
+        `<button class="submit-btn" onclick="submitAssignment(this)">Submit</button>
+         <button class="delete-btn" onclick="deleteAssignment(this)">Delete</button>`;
+
+    document.getElementById("title").value = "";
+    document.getElementById("deadline").value = "";
+}
+
+function submitAssignment(button){
+    let row = button.parentElement.parentElement;
+    row.cells[2].innerHTML =
+        "<span class='submitted'>Submitted</span>";
+}
+
+function deleteAssignment(button){
+    let row = button.parentElement.parentElement;
+    row.remove();
+}
